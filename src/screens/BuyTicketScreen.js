@@ -1,17 +1,17 @@
 import { showAlert } from '../components/feedback';
 
-import React, { useState, useContext } from 'react';
+import React, { useState, useContext } from 'react'; // React is used to create the screen.
 
 // Import components used to build the screen
 import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  ScrollView
+ View,             // Container for other components
+  Text,             // Displays text and numbers
+  TouchableOpacity, // Creates clickable buttons
+  StyleSheet,       // Used to design the screen
+  ScrollView        // Allows the user to scroll the screen
 } from 'react-native';
 
-// Used to display icons
+// Used to display icons like plus, minus, checkmark
 import { Ionicons } from '@expo/vector-icons';
 
 // Used to access booking functions
@@ -28,20 +28,20 @@ export default function BuyTicketScreen({ route, navigation }) {
 
   // Store the number of tickets (starts at 1)
   const [quantity, setQuantity] = useState(1);
-  const [saving, setSaving] = useState(false);
+  const [saving, setSaving] = useState(false); // false means the system is not currently saving
 
   // Use the event color or blue as the default
   const activeColor = event.accentColor || '#0066FF';
 
   // Increase the number of tickets by 1
   const increaseQuantity = () => {
-    setQuantity(prev => prev + 1);
+    setQuantity(prev => prev + 1);  // Add 1 to the previous quantity
   };
 
   // Decrease tickets but do not go below 1
   const decreaseQuantity = () => {
-    if (quantity > 1) {
-      setQuantity(prev => prev - 1);
+    if (quantity > 1) {  // This prevents the user from selecting zero or negative tickets
+      setQuantity(prev => prev - 1);   // Subtract 1 from the previous quantity.
     }
   };
 
@@ -51,6 +51,9 @@ export default function BuyTicketScreen({ route, navigation }) {
   // This function confirms and saves the booking
   const handleConfirmPurchase = async () => {
 
+    // If the system is already saving a booking,
+    // return immediately to stop the function.
+    // This helps prevent duplicate submissions.
     if (saving) return;
     setSaving(true);
     // Get the current date and time
@@ -58,19 +61,19 @@ export default function BuyTicketScreen({ route, navigation }) {
 
     // Format the booking date and time
     const formattedDateTime =
-      now.toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric'
+      now.toLocaleDateString('en-US', {    // Format the date using American English format.
+        month: 'short',   // Display the shortened month, such as Dec.
+        day: 'numeric',   // Display the day as a number.
+        year: 'numeric'   // Display the complete year, such as 2026.
       }) +
-      ' at ' +
+      ' at ' +     // Connect the date and time using the word "at".
       now.toLocaleTimeString('en-US', {
         hour: '2-digit',
         minute: '2-digit',
         hour12: true
       });
 
-    // Create an object containing booking details
+    // Create an object containing all the booking information.
     const booking = {
 
       // Generate an ID using the current timestamp
